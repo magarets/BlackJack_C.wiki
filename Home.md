@@ -197,3 +197,37 @@ void start(char *DECK){
 2. 각 턴마다 플레이어와 딜러의 카드 드로우
 3. 딜러는 알고리즘에 의해서 드로우를 결정함.
 
+# choiceCard.c
+```C
+// 덱의 남은 카드리스트중 랜덤 숫자를 리턴 //
+// start.c //
+#include "start.h"
+
+int choiceCard(){ // 덱의 남은카드를 매개변수로 받음
+    int RandNum;
+    while(1) {
+        RandNum = rand() % SIZE; // 0 ~ 51까지의 난수 생성
+        if(D.Check[RandNum] == 1) { // 해당 랜덤값의 카드가 플레이어/딜러에게 나눠지지 않았을 때만 나눠준다.
+            D.Check[RandNum] = 0; // 나누어 줬으니 0으로 초기화
+            return RandNum;
+        }
+    }
+    printf("\n");
+}
+```
+덱에 남은 카드리스트중에서 랜덤한 리스트를 리턴함.
+
+# DealerCard.c
+딜러가 카드를 드로우할지, 아니면 카드를 그만뽑을지를 정하는 알고리즘이 내장되어있는 소스.
+알고리즘은 2-1의 알고리즘을 토대로 만들어 졌음.
+
+# printgame.c
+제목 그대로 게임화면을 출력해주는 소스
+
+#start.h
+이 프로그램의 뼈대를 담고있는 헤더파일.
+각종 선언과 Struct 구조체변수 및 함수들이 내장되어있다.
+
+***
+<br><br><br>
+
